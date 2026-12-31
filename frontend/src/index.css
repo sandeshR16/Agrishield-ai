@@ -1,0 +1,420 @@
+@import "./shaders/threeui.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #03060a;
+    color: #f1f5f9;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050a10;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(52, 211, 153, 0.45);
+  }
+}
+
+.shader-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  background: #000000;
+}
+
+/* Precision agritech frosted glass panel */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 18, 28, 0.78) 0%,
+    rgba(5, 10, 16, 0.84) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 24px 64px -20px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-subtle {
+  background: rgba(7, 13, 21, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-input {
+  background: rgba(3, 7, 12, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #f8fafc;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(52, 211, 153, 0.72);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+  background: rgba(4, 9, 15, 0.9);
+}
+
+/* =====================================================================
+   Aurora Motion Choreography (curves, keyframes, mask reveals, sheen)
+   Added non-destructively onto existing AgriShield / CropGuard AI UI.
+   ===================================================================== */
+:root {
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --e-pen: cubic-bezier(0.37, 0.01, 0.2, 1);
+}
+
+@keyframes auroraRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ry, 14px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes auroraSlideL {
+  from {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes auroraSlideR {
+  from {
+    opacity: 0;
+    transform: translateX(30px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes auroraPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes auroraGrowY {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes auroraLineUp {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes auroraWipeDown {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes auroraWipeRight {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes auroraDrawLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes auroraRingDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: var(--dash-target, 0);
+  }
+}
+
+@keyframes auroraWipeX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes auroraSheen {
+  from {
+    transform: translate3d(-150%, 0, 0) skewX(-18deg);
+  }
+  to {
+    transform: translate3d(260%, 0, 0) skewX(-18deg);
+  }
+}
+
+/* Reusable choreography utility classes (delay/duration override via style vars) */
+.aurora-rise {
+  animation: auroraRiseIn var(--ad, 0.65s) var(--e-out) var(--at, 0s) both;
+}
+
+.aurora-slide-l {
+  animation: auroraSlideL var(--ad, 0.92s) var(--e-out) var(--at, 0.05s) both;
+}
+
+.aurora-slide-r {
+  animation: auroraSlideR var(--ad, 0.95s) var(--e-out) var(--at, 0.2s) both;
+}
+
+.aurora-pop {
+  animation: auroraPopIn var(--ad, 0.58s) var(--e-out) var(--at, 0.26s) both;
+}
+
+.aurora-grow-y {
+  transform-origin: center;
+  animation: auroraGrowY var(--ad, 0.5s) var(--e-out) var(--at, 0.68s) both;
+}
+
+.aurora-ln {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.aurora-ln > span {
+  display: inline-block;
+  animation: auroraLineUp var(--ad, 1.05s) var(--e-out) var(--at, 0.56s) both;
+}
+
+.aurora-wipe-right {
+  animation: auroraWipeRight var(--ad, 0.8s) var(--e-out) var(--at, 0.44s) both;
+}
+
+.aurora-wipe-down {
+  animation: auroraWipeDown var(--ad, 0.9s) var(--e-soft) var(--at, 0.9s) both;
+}
+
+.aurora-wipe-x {
+  transform-origin: left center;
+  animation: auroraWipeX var(--ad, 1.15s) var(--e-pen) var(--at, 0.45s) both;
+}
+
+.aurora-chart-reveal {
+  animation: auroraWipeRight var(--ad, 1.42s) var(--e-pen) var(--at, 0.5s) both;
+}
+
+.aurora-draw-ring {
+  animation: auroraRingDraw 1.35s var(--e-pen) 0.35s both;
+}
+
+/* Specular sheen coda (single sweep across glass cards & chips) */
+.aurora-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.aurora-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-150%, 0, 0) skewX(-18deg);
+  animation: auroraSheen 1.15s var(--e-soft) var(--as, 2.2s) 1 both;
+}
+
+/* Interaction microstates matching spec */
+.aurora-nav-item:hover {
+  transform: translateY(-1px);
+}
+
+.aurora-nav-item:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
+}
+
+/* Mobile <=860px: switch horizontal slides to vertical riseIn */
+@media (max-width: 860px) {
+  .aurora-slide-l,
+  .aurora-slide-r {
+    animation-name: auroraRiseIn;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-rise,
+  .aurora-slide-l,
+  .aurora-slide-r,
+  .aurora-pop,
+  .aurora-grow-y,
+  .aurora-ln > span,
+  .aurora-wipe-right,
+  .aurora-wipe-down,
+  .aurora-wipe-x,
+  .aurora-chart-reveal,
+  .aurora-draw-ring,
+  .aurora-sheen::after {
+    animation: none !important;
+    transition: none !important;
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .aurora-sheen::after {
+    display: none !important;
+  }
+}
+
+/* Print / Save PDF Styling — Executive Agronomic Diagnostic Sheet */
+@media print {
+  .aurora-sheen::after {
+    display: none !important;
+  }
+  .aurora-rise,
+  .aurora-slide-l,
+  .aurora-slide-r,
+  .aurora-pop,
+  .aurora-grow-y,
+  .aurora-ln > span,
+  .aurora-wipe-right,
+  .aurora-wipe-down,
+  .aurora-wipe-x,
+  .aurora-chart-reveal,
+  .aurora-draw-ring {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  @page {
+    margin: 10mm 12mm;
+    size: A4;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print,
+  .matrix-scene-layer,
+  .shader-frame {
+    display: none !important;
+  }
+
+  .print-report-root {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-top: 6px solid #059669 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    border-radius: 10px !important;
+  }
+
+  .print-report-root * {
+    color: #0f172a !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    text-shadow: none !important;
+  }
+
+  .print-card {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-show-all-tabs {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .print-badge {
+    border: 1px solid #059669 !important;
+    background: #ecfdf5 !important;
+    color: #065f46 !important;
+  }
+
+  .print-only-block {
+    display: block !important;
+  }
+}

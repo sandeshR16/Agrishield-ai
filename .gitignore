@@ -1,0 +1,15 @@
+# Environment / Secrets
+.env
+.env.local
+*.env
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+
+# Python / Backend
+__pycache__/
+*.pyc
+venv/
+.venv/
+backend/model/fine_tuned/
